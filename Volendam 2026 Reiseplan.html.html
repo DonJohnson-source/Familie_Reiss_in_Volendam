@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Volendam 2026 — Reiseplan & Buchungs-Tracker</title>
+<meta name="description" content="Täglicher Reiseplan und Buchungs-Tracker für die Reise nach Volendam (Niederlande), 24.–31. Juli 2026." />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link href="https://api.fontshare.com/v2/css?f[]=boska@400,500,700&f[]=general-sans@300,400,500,600,700&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4c5c'/%3E%3Cpath d='M7 21c3-1 6-1 9 0s6 1 9 0' fill='none' stroke='%23f4e4c1' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 8v11M11 14l5-5 5 5' fill='none' stroke='%23f4e4c1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<style>
+:root,
+[data-theme='light'] {
+  --font-display: 'Boska', Georgia, serif;
+  --font-body: 'General Sans', 'Helvetica Neue', sans-serif;
+
+  --color-bg: #f6f1e7;
+  --color-surface: #fbf7ee;
+  --color-surface-2: #fffdf8;
+  --color-surface-offset: #efe8d8;
+  --color-surface-offset-2: #e7deca;
+  --color-divider: #e0d6c0;
+  --color-border: #d8cbb1;
+
+  --color-text: #2a2418;
+  --color-text-muted: #6f6552;
+  --color-text-faint: #a99e87;
+
+  --color-primary: #0f4c5c;
+  --color-primary-hover: #0a3744;
+  --color-primary-active: #062731;
+  --color-primary-highlight: #d6e4e6;
+
+  --color-accent: #c0492f;
+  --color-accent-hover: #9c3a25;
+
+  --color-water: #2a7d8c;
+  --color-sand: #e8d9b5;
+  --color-brick: #b34228;
+
+  --status-planned: #8a7a4f;
+  --status-booked: #0f4c5c;
+  --status-confirmed: #3f7d35;
+  --status-cancelled: #b34228;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(42, 36, 24, 0.06);
+  --shadow-md: 0 6px 20px rgba(42, 36, 24, 0.08);
+  --shadow-lg: 0 18px 48px rgba(42, 36, 24, 0.14);
+
+  --transition-interactive: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.83rem + 0.3vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem);
+  --text-xl: clamp(1.6rem, 1.3rem + 1.3vw, 2.4rem);
+  --text-2xl: clamp(2.2rem, 1.4rem + 3vw, 3.8rem);
+  --text-3xl: clamp(2.8rem, 0.8rem + 6vw, 5.5rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+  --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+
+  --content-narrow: 680px;
+  --content-default: 1040px;
+  --content-wide: 1240px;
+}
+
+[data-theme='dark'] {
+  --color-bg: #14110d;
+  --color-surface: #1c1813;
+  --color-surface-2: #221d17;
+  --color-surface-offset: #1f1a14;
+  --color-surface-offset-2: #28221a;
+  --color-divider: #2c251c;
+  --color-border: #3a3124;
+
+  --color-text: #e8e0d0;
+  --color-text-muted: #a89e87;
+  --color-text-faint: #6f6552;
+
+  --color-primary: #5fb0bf;
+  --color-primary-hover: #3d96a6;
+  --color-primary-active: #2a7d8c;
+  --color-primary-highlight: #1d343a;
+
+  --color-accent: #d9664a;
+  --color-accent-hover: #e07e64;
+
+  --color-water: #5fb0bf;
+  --color-sand: #4a4030;
+  --color-brick: #c9553a;
+
+  --status-planned: #a89e87;
+  --status-booked: #5fb0bf;
+  --status-confirmed: #7cbf5a;
+  --status-cancelled: #d9664a;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 6px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 18px 48px rgba(0,0,0,0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #14110d;
+    --color-surface: #1c1813;
+    --color-surface-2: #221d17;
+    --color-surface-offset: #1f1a14;
+    --color-surface-offset-2: #28221a;
+    --color-divider: #2c251c;
+    --color-border: #3a3124;
+    --color-text: #e8e0d0;
+    --color-text-muted: #a89e87;
+    --color-text-faint: #6f6552;
+    --color-primary: #5fb0bf;
+    --color-primary-hover: #3d96a6;
+    --color-primary-active: #2a7d8c;
+    --color-primary-highlight: #1d343a;
+    --color-accent: #d9664a;
+    --color-accent-hover: #e07e64;
+    --color-water: #5fb0bf;
+    --color-sand: #4a4030;
+    --color-brick: #c9553a;
+    --status-planned: #a89e87;
+    --status-booked: #5fb0bf;
+    --status-confirmed: #7cbf5a;
+    --status-cancelled: #d9664a;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+    --shadow-md: 0 6px 20px rgba(0,0,0,0.4);
+    --shadow-lg: 0 18px 48px rgba(0,0,0,0.5);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-text-size-adjust: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--space-16);
+}
+
+body {
+  min-height: 100dvh;
+  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, color-mix(in oklab, var(--color-water) 10%, transparent) 0%, transparent 40%),
+    radial-gradient(circle at 88% 92%, color-mix(in oklab, var(--color-accent) 8%, transparent) 0%, transparent 42%);
+  background-attachment: fixed;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+ul, ol { list-style: none; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+a { color: var(--color-primary); text-decoration: none; transition: color var(--transition-interactive); }
+a:hover { color: var(--color-accent); }
+
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; font-weight: 500; }
+p, li, figcaption { text-wrap: pretty; max-width: 70ch; }
+
+::selection { background: color-mix(in oklab, var(--color-primary) 30%, transparent); color: var(--color-text); }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ===== HEADER ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(14px);
+  background: color-mix(in oklab, var(--color-bg) 82%, transparent);
+  border-bottom: 1px solid var(--color-border);
+}
+.header-inner {
+  max-width: var(--content-wide); margin-inline: auto;
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-6);
+}
+.brand { display: flex; align-items: center; gap: var(--space-3); margin-right: auto; }
+.brand-mark { width: 38px; height: 38px; flex-shrink: 0; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-name { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.01em; }
+.brand-sub { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.nav-links { display: flex; gap: var(--space-1); }
+.nav-links a {
+  font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
+}
+.nav-links a:hover { color: var(--color-text); background: var(--color-surface-offset); }
+
+.theme-toggle {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: var(--radius-md);
+  color: var(--color-text-muted); border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.theme-toggle:hover { color: var(--color-text); border-color: var(--color-text-faint); }
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; overflow: hidden;
+  padding: clamp(var(--space-12), 8vw, var(--space-24)) var(--space-6) clamp(var(--space-16), 7vw, var(--space-20));
+  border-bottom: 1px solid var(--color-border);
+}
+.hero-inner { max-width: var(--content-wide); margin-inline: auto; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-accent); margin-bottom: var(--space-4);
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.hero h1 {
+  font-size: var(--text-3xl); font-weight: 700; letter-spacing: -0.02em;
+  max-width: 14ch; margin-bottom: var(--space-5);
+}
+.hero h1 .accent { font-style: italic; color: var(--color-primary); font-weight: 400; }
+.hero-lede { font-size: var(--text-lg); color: var(--color-text-muted); max-width: 52ch; margin-bottom: var(--space-10); }
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-4); max-width: 720px;
+}
+.stat {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+.stat-value { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; color: var(--color-primary); line-height: 1; white-space: nowrap; }
+.stat-label { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-2); letter-spacing: 0.04em; }
+
+/* wave divider */
+.wave-divider { display: block; width: 100%; height: 40px; color: var(--color-bg); margin-top: -1px; }
+.wave-divider path { fill: currentColor; }
+
+/* ===== SECTION SHELL ===== */
+section { scroll-margin-top: var(--space-16); }
+.section {
+  padding: clamp(var(--space-12), 6vw, var(--space-20)) var(--space-6);
+  max-width: var(--content-wide); margin-inline: auto;
+}
+.section-head { margin-bottom: var(--space-10); max-width: 64ch; }
+.section-kicker {
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-accent); margin-bottom: var(--space-3);
+}
+.section-head h2 { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.01em; margin-bottom: var(--space-4); }
+.section-head p { font-size: var(--text-lg); color: var(--color-text-muted); }
+
+/* ===== DAY TABS ===== */
+.day-tabs {
+  display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-3);
+  margin-bottom: var(--space-8); scrollbar-width: thin;
+  border-bottom: 1px solid var(--color-border);
+}
+.day-tab {
+  flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  border: 1px solid transparent; color: var(--color-text-muted);
+  transition: all var(--transition-interactive); white-space: nowrap;
+}
+.day-tab:hover { background: var(--color-surface-offset); color: var(--color-text); }
+.day-tab[aria-selected="true"] {
+  background: var(--color-primary); color: var(--color-surface-2);
+  border-color: var(--color-primary); box-shadow: var(--shadow-md);
+}
+.day-tab .tab-num { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; line-height: 1; }
+.day-tab .tab-day { font-size: var(--text-xs); letter-spacing: 0.04em; opacity: 0.85; }
+
+/* ===== DAY CARD ===== */
+.day-panel { display: none; animation: fadein 0.35s ease; }
+.day-panel[aria-hidden="false"] { display: block; }
+@keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.day-header {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-6); padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-divider);
+}
+.day-date { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; color: var(--color-primary); }
+.day-theme { font-size: var(--text-lg); color: var(--color-text); font-weight: 600; }
+.day-badge {
+  margin-left: auto; font-size: var(--text-xs); font-weight: 600;
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-full);
+  background: var(--color-primary-highlight); color: var(--color-primary);
+}
+
+.timeline { position: relative; padding-left: var(--space-6); }
+.timeline::before {
+  content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+  background: var(--color-divider);
+}
+.timeline-item { position: relative; padding-bottom: var(--space-6); }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: -1.85rem; top: 4px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--color-surface);
+  border: 3px solid var(--color-primary); box-shadow: var(--shadow-sm);
+}
+.timeline-item.dining .timeline-dot { border-color: var(--color-accent); }
+.timeline-time { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-1); }
+.timeline-item.dining .timeline-time { color: var(--color-primary); }
+.timeline-title { font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-1); }
+.timeline-desc { color: var(--color-text-muted); font-size: var(--text-sm); max-width: 62ch; }
+.timeline-tag {
+  display: inline-block; margin-top: var(--space-2); font-size: var(--text-xs);
+  color: var(--color-text-muted); padding: 2px var(--space-2); border-radius: var(--radius-sm);
+  background: var(--color-surface-offset);
+}
+
+.day-note {
+  margin-top: var(--space-6); padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-offset); border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md); font-size: var(--text-sm); color: var(--color-text-muted);
+}
+
+.timeline-place {
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--color-divider);
+  font-size: var(--text-xs);
+}
+.timeline-place > span { display: inline-flex; align-items: baseline; gap: var(--space-1); color: var(--color-text-muted); }
+.timeline-place .place-addr { display: inline-flex; align-items: baseline; gap: var(--space-1); color: var(--color-primary); font-weight: 500; }
+.timeline-place .place-addr:hover { color: var(--color-accent); }
+.timeline-place a { text-decoration: none; }
+.timeline-place .place-icon { font-size: 0.85em; }
+.day-note strong { color: var(--color-text); }
+
+/* ===== BOOKING TRACKER ===== */
+.tracker-toolbar {
+  display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center;
+  margin-bottom: var(--space-6);
+}
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-5); border-radius: var(--radius-md);
+  font-size: var(--text-sm); font-weight: 600;
+  border: 1px solid var(--color-border); background: var(--color-surface);
+  color: var(--color-text); transition: all var(--transition-interactive);
+}
+.btn:hover { border-color: var(--color-text-faint); background: var(--color-surface-offset); }
+.btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-surface-2); }
+.btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: var(--color-surface-2); }
+
+.tracker-summary {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3); margin-bottom: var(--space-6);
+}
+.summary-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); padding: var(--space-4);
+}
+.summary-card .label { font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.summary-card .value { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+table.bookings { width: 100%; border-collapse: collapse; min-width: 980px; background: var(--color-surface-2); }
+table.bookings th {
+  text-align: left; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--color-text-muted); padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-offset); border-bottom: 1px solid var(--color-border); white-space: nowrap;
+}
+table.bookings td { padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--color-divider); vertical-align: middle; }
+table.bookings tr:last-child td { border-bottom: none; }
+table.bookings tr:hover td { background: var(--color-surface-offset); }
+
+.cell-input, .cell-select {
+  width: 100%; background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-6) var(--space-2) var(--space-2); font-size: var(--text-sm); color: var(--color-text);
+}
+.cell-select { appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f6552' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right var(--space-2) center; }
+.cell-select option { color: #2a2418; background: #fff; }
+.cell-input:focus, .cell-select:focus { border-color: var(--color-primary); background: var(--color-surface-2); outline: none; }
+.cell-input.price { text-align: right; max-width: 90px; }
+
+.status-pill {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); font-weight: 600; padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full); white-space: nowrap;
+  border: 1px solid transparent;
+}
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status-pill.s-geplant { color: var(--status-planned); background: color-mix(in oklab, var(--status-planned) 14%, transparent); }
+.status-pill.s-gebucht { color: var(--status-booked); background: color-mix(in oklab, var(--status-booked) 14%, transparent); }
+.status-pill.s-bestaetigt { color: var(--status-confirmed); background: color-mix(in oklab, var(--status-confirmed) 14%, transparent); }
+.status-pill.s-storniert { color: var(--status-cancelled); background: color-mix(in oklab, var(--status-cancelled) 14%, transparent); }
+
+.row-delete {
+  display: grid; place-items: center; width: 32px; height: 32px;
+  border-radius: var(--radius-sm); color: var(--color-text-faint);
+  transition: all var(--transition-interactive);
+}
+.row-delete:hover { color: var(--status-cancelled); background: color-mix(in oklab, var(--status-cancelled) 12%, transparent); }
+
+.empty-state {
+  padding: var(--space-12) var(--space-6); text-align: center; color: var(--color-text-muted);
+}
+.tracker-hint { font-size: var(--text-sm); color: var(--color-text-faint); margin-top: var(--space-3); }
+
+/* ===== PACKLIST ===== */
+.packlist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-5); }
+.pack-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-sm);
+}
+.pack-card h3 { font-size: var(--text-lg); margin-bottom: var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
+.pack-card ul { display: flex; flex-direction: column; gap: var(--space-2); }
+.pack-item { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-sm); }
+.pack-item input[type="checkbox"] {
+  width: 18px; height: 18px; accent-color: var(--color-primary); flex-shrink: 0; margin-top: 1px;
+}
+.pack-item label { cursor: pointer; color: var(--color-text); }
+.pack-item input:checked + label { color: var(--color-text-faint); text-decoration: line-through; }
+
+/* ===== FOOTER ===== */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-offset);
+  padding: var(--space-12) var(--space-6);
+}
+.footer-inner { max-width: var(--content-wide); margin-inline: auto; }
+.footer-inner h3 { font-size: var(--text-lg); margin-bottom: var(--space-4); }
+.footer-sources { display: flex; flex-direction: column; gap: var(--space-2); }
+.footer-sources a { font-size: var(--text-sm); color: var(--color-text-muted); }
+.footer-sources a:hover { color: var(--color-primary); }
+.footer-meta { margin-top: var(--space-8); font-size: var(--text-xs); color: var(--color-text-faint); }
+
+@media (max-width: 600px) {
+  .day-header { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .day-badge { margin-left: 0; }
+  .timeline { padding-left: var(--space-5); }
+  .timeline-dot { left: -1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<a href="#haupt" class="sr-only">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="9" fill="var(--color-primary)"/>
+        <path d="M8 26c4-1.3 8-1.3 12 0s8 1.3 12 0" stroke="#f4e4c1" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M20 10v14M14 17l6-6 6 6" stroke="#f4e4c1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="20" cy="28" r="2" fill="#f4e4c1"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Volendam 2026</span>
+        <span class="brand-sub">Reiseplan · 24.–31. Juli</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#uebersicht">Überblick</a>
+      <a href="#tagesplan">Tagesplan</a>
+      <a href="#buchungen">Buchungen</a>
+      <a href="#packliste">Packliste</a>
+    </nav>
+    <button class="theme-toggle" data-theme-toggle aria-label="Zum Dunkelmodus wechseln" title="Design wechseln">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="haupt">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Niederlande · Markermeer</span>
+    <h1>Acht Tage <span class="accent">am Hafen</span> von Volendam</h1>
+    <p class="hero-lede">Ein täglicher Reiseplan für die Reise vom Freitag, 24. Juli bis Freitag, 31. Juli 2026 — vom Fischerdorf über Edam und Marken bis hinein nach Amsterdam. Dazu ein Buchungs-Tracker, der alles auf einen Blick festhält.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-value">8</div><div class="stat-label">Reisetage</div></div>
+      <div class="stat"><div class="stat-value">7</div><div class="stat-label">Nächte</div></div>
+      <div class="stat"><div class="stat-value">3</div><div class="stat-label">Ausflugsziele</div></div>
+      <div class="stat"><div class="stat-value">35</div><div class="stat-label">Min. Bus nach Amsterdam</div></div>
+    </div>
+  </div>
+  <svg class="wave-divider" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,20 C180,38 360,2 540,18 C720,34 900,6 1080,20 C1260,34 1380,16 1440,22 L1440,40 L0,40 Z"/>
+  </svg>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section" id="uebersicht">
+  <div class="section-head">
+    <span class="section-kicker">Überblick</span>
+    <h2>Die Reise im Schnelldurchlauf</h2>
+    <p>Volendam liegt direkt am Markermeer, rund 35 Minuten mit dem Bus 316 vom Amsterdamer Centraal entfernt. Von hier aus sind Edam (Käsestadt), Marken (Fähre) und die Mühlen von Zaanse Schans leicht erreichbar — ein idealer Ausgangspunkt für eine Woche Waterland.</p>
+  </div>
+  <div class="packlist-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="pack-card">
+      <h3>🚍 Anreise</h3>
+      <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Bus 316 (R-Net) fährt ab Amsterdam Centraal alle 15–30 Min. nach Volendam Centrum, Fahrt ca. 35 Min., ca. 5,80 € einfach — einfach mit Kreditkarte ein- und auschecken.</p>
+    </div>
+    <div class="pack-card">
+      <h3>⛴️ Fähre nach Marken</h3>
+      <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Marken Express ab östlichem Dijk, 30 Min. Überfahrt, 16 € hin und zurück (Erw.), in der Hochsaison stündlich ab 11:00 Uhr.</p>
+    </div>
+    <div class="pack-card">
+      <h3>🧀 Käsemarkt Edam</h3>
+      <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Mittwochs 10:30–12:30 Uhr, 1. Juli bis 19. August 2026 — fällt in dieser Reise auf Mittwoch, den 29. Juli.</p>
+    </div>
+    <div class="pack-card">
+      <h3>💱 Geld & Tip</h3>
+      <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Niederlande zahlen in Euro. Kreditkarte/Apple Pay fast überall. Waterland-Ticket (Tagesticket) lohnt sich bei mehreren Busfahrten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY PLAN -->
+<section class="section" id="tagesplan">
+  <div class="section-head">
+    <span class="section-kicker">Tagesplan</span>
+    <h2>Tag für Tag durch Waterland</h2>
+    <p>Wähle einen Tag, um den Ablauf mit Morgen, Mittag und Abend zu sehen — inklusive Essensempfehlungen und praktischer Hinweise.</p>
+  </div>
+
+  <div class="day-tabs" role="tablist" aria-label="Reisetage">
+    <!-- tabs injected by JS -->
+  </div>
+
+  <div id="day-panels"><!-- panels injected by JS --></div>
+</section>
+
+<!-- BOOKING TRACKER -->
+<section class="section" id="buchungen">
+  <div class="section-head">
+    <span class="section-kicker">Buchungs-Tracker</span>
+    <h2>Was steht, was fehlt</h2>
+    <p>Behalte alle Buchungen im Blick: Unterkunft, Transport, Aktivitäten und Restaurants. Status, Preis und Bestätigungsnummer lassen sich direkt in der Tabelle bearbeiten. Eingaben bleiben während der Sitzung erhalten — mit „Als CSV speichern“ lässt sich die Übersicht für Excel herunterladen.</p>
+  </div>
+
+  <div class="tracker-toolbar">
+    <button class="btn btn-primary" id="add-booking">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+      Buchung hinzufügen
+    </button>
+    <button class="btn" id="export-bookings">Als CSV speichern</button>
+    <button class="btn" id="reset-bookings">Zurücksetzen</button>
+    <span class="tracker-hint" id="save-indicator"></span>
+  </div>
+
+  <div class="tracker-summary" id="tracker-summary"></div>
+
+  <div class="table-wrap">
+    <table class="bookings">
+      <colgroup>
+        <col style="width:40px">
+        <col style="width:130px">
+        <col style="min-width:230px">
+        <col style="width:120px">
+        <col style="width:140px">
+        <col style="width:90px">
+        <col style="width:130px">
+        <col style="min-width:180px">
+      </colgroup>
+      <thead>
+        <tr>
+          <th style="width:34px"></th>
+          <th>Kategorie</th>
+          <th>Bezeichnung</th>
+          <th>Datum</th>
+          <th>Status</th>
+          <th style="text-align:right">Preis (€)</th>
+          <th>Bestätigungs-Nr.</th>
+          <th>Link / Notiz</th>
+        </tr>
+      </thead>
+      <tbody id="bookings-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PACKLIST -->
+<section class="section" id="packliste">
+  <div class="section-head">
+    <span class="section-kicker">Packliste</span>
+    <h2>Mitnehmen, nicht vergessen</h2>
+    <p>Eine Grundausstattung für den Sommer am Wasser. Haken ab, was erledigt ist.</p>
+  </div>
+  <div class="packlist-grid" id="packlist-grid"></div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <h3>Quellen & nützliche Links</h3>
+    <div class="footer-sources">
+      <a href="https://www.markenexpress.nl/en/" target="_blank" rel="noopener">Marken Express — Fähre Volendam ↔ Marken (Fahrplan & Tickets)</a>
+      <a href="https://www.hiddenholland.com/get-from-amsterdam-to-volendam/" target="_blank" rel="noopener">Hidden Holland — Anreise Amsterdam nach Volendam (Bus 316)</a>
+      <a href="https://holland-explorer.com/bus-316-tickets-prices/" target="_blank" rel="noopener">Holland Explorer — Bus 316: Tickets, Preise, Fahrplan</a>
+      <a href="https://www.machupicchu.org/edam-day-trip-from-amsterdam-2026-cheese-market-old-town.htm" target="_blank" rel="noopener">Edam Käsemarkt 2026 — Termine Juli/August</a>
+      <a href="https://www.rosaschoice.com/restaurants-in-volendam/" target="_blank" rel="noopener">Rosa's Choice — Empfehlenswerte Restaurants in Volendam</a>
+      <a href="https://cafededijk.nl/" target="_blank" rel="noopener">Café de Dijk — Öffnungszeiten & Kontakt</a>
+      <a href="https://www.smitbokkum.nl/contact/" target="_blank" rel="noopener">Paviljoen Smit-Bokkum — Kontakt</a>
+      <a href="https://restaurantpieterman.nl/en/contact/" target="_blank" rel="noopener">Restaurant Pieterman — Kontakt</a>
+      <a href="https://a-fusion.nl/locaties/volendam/" target="_blank" rel="noopener">A-Fusion Volendam — Öffnungszeiten</a>
+      <a href="https://www.lotjevolendam.nl/contact/" target="_blank" rel="noopener">Lotje Wine & Dine — Kontakt</a>
+      <a href="https://www.thirty5.nl/" target="_blank" rel="noopener">Thirty5 Volendam</a>
+      <a href="https://www.romyskitchen.nl/" target="_blank" rel="noopener">Romy's Kitchen Volendam</a>
+      <a href="https://www.vdbotterwerf.nl/" target="_blank" rel="noopener">Grand Café de Botterwerf</a>
+      <a href="https://www.volendamsmuseum.nl/de/contact" target="_blank" rel="noopener">Volendams Museum — Kontakt</a>
+      <a href="https://www.rijksmuseum.nl/en/visit/practical-info/opening-hours-and-prices" target="_blank" rel="noopener">Rijksmuseum — Öffnungszeiten & Preise</a>
+      <a href="https://www.vangoghmuseum.nl/en/visit/address-and-opening-hours" target="_blank" rel="noopener">Van-Gogh-Museum — Adresse & Öffnungszeiten</a>
+      <a href="https://www.stromma.com/en-nl/amsterdam/customer-service/ticket-shops-departure-points/rijksmuseum/" target="_blank" rel="noopener">Stromma — Grachtenrundfahrt Abfahrt Rijksmuseum</a>
+      <a href="https://rent-event.nl/en/contact/" target="_blank" rel="noopener">Rent & Event Volendam — Fahrradverleih</a>
+      <a href="https://www.dezaanseschans.nl/en/discover/windmills/" target="_blank" rel="noopener">De Zaanse Schans — Mühlen & Öffnungszeiten</a>
+      <a href="https://volendam.org/fr/visit/marken-ferry" target="_blank" rel="noopener">Volendam.org — Details zur Marken-Fähre</a>
+    </div>
+    <p class="footer-meta">Reiseplan Volendam 2026 · Erstellt am 19. Juli 2026 · Öffnungszeiten und Fahrpläne bitte kurz vor der Reise nochmals beim Anbieter prüfen.</p>
+  </div>
+</footer>
+
+<script>
+/* ============ THEME TOGGLE ============ */
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  function render(){ t.setAttribute('aria-label', 'Zum '+(d==='dark'?'Hellmodus':'Dunkelmodus')+' wechseln'); t.innerHTML = d==='dark'
+    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'; }
+  render();
+  t.addEventListener('click', ()=>{ d = d==='dark'?'light':'dark'; r.setAttribute('data-theme', d); render(); });
+})();
+
+/* ============ DAILY PLAN DATA ============ */
+const days = [
+  {
+    n: 1, date: "Fr, 24. Juli", theme: "Ankunft am Dijk",
+    badge: "Anreisetag",
+    items: [
+      { type:"activity", time:"Nachmittag", title:"Anreise nach Volendam", desc:"Bus 316 ab Amsterdam Centraal (Perron A) Richtung Volendam-Edam, ca. 35 Minuten. Ausstieg ‚Volendam Centrum‘, von dort wenige Minuten zum Hafen." },
+      { type:"activity", time:"Später Nachmittag", title:"Check-in & Orientierung am Dijk", desc:"Am Dijk (De Dijk) entlanglaufen — die Uferpromenade mit den historischen Häusern, Fischerbooten und Läden. Hier liegt das Herz des Ortes." },
+      { type:"dining", time:"Abendessen", title:"Café de Dijk", desc:"Klassisches Wasser-Café direkt am Hafen (Haven 108) — große Portionen, passende Aussicht aufs Wasser. Alternativ Thirty5 (Haven 35) für eine modernere Note mit Hafenblick.",
+      place:[{addr:"Haven 108, 1131 EV Volendam", phone:"+31 299 363 768", hours:"Fr 17:00–21:30 (Bar bis ca. 0:00)"},{addr:"Haven 35, 1131 EP Volendam", phone:"+31 85 488 3558", hours:"Fr 10:00–22:00"}] },
+    ],
+    note: "Erster Abend bewusst ruhig halten. Wer aus Richtung Deutschland anreist,plant für die Strecke bis Amsterdam Centraal ausreichend Zeit ein."
+  },
+  {
+    n: 2, date: "Sa, 25. Juli", theme: "Volendam entdecken",
+    items: [
+      { type:"activity", time:"Vormittag", title:"Volendammer Museum & Foto in Tracht", desc:"Im Volendammer Museum die Geschichte des Fischerdorfs und der traditionellen Tracht entdecken. Danach ein Erinnerungsfoto im historischen Volendam-Kostüm (klassisches Foto-Atelier am Dijk).",
+      place:{addr:"Zeestraat 41, 1131 ZD Volendam", phone:"+31 299 369 258", hours:"Sa 10:00–17:00 (täglich)"} },
+      { type:"dining", time:"Mittag", title:"Romy's Kitchen", desc:"Kleine, gemütliche Adresse (Zeestraat 8A) für hausgemachte Suppen, Quiches, Pfannkuchen und Kuchen.",
+      place:{addr:"Zeestraat 8A, 1131 ZE Volendam", phone:"+31 299 723 177", hours:"Sa 09:00–17:00"} },
+      { type:"activity", time:"Nachmittag", title:"Hafenrundgang & Stroopwafels", desc:"Entlang des alten Hafenbeckens schlendern, kleine Poffertjes probieren und das bunte Treiben am Wasser genießen. Kirche Sint-Vincentiuskerk als Landmarke." },
+      { type:"dining", time:"Abendessen", title:"Smit-Bokkum", desc:"Traditionsräucherei seit 1856 (Slobbeland 19) — berühmt für geräucherten Aal und weiteren Fisch mit Blick aufs IJsselmeer.",
+      place:{addr:"Slobbeland 19, 1131 AA Volendam", phone:"0299 363373", hours:"Sa 12:00–16:00 & 17:00–21:00 (Fischgeschäft ab 09:30)"} },
+    ],
+    note: "Die Fußgängerzone am Dijk kann an Samstagen lebhaft sein — morgens ist es am angenehmsten."
+  },
+  {
+    n: 3, date: "So, 26. Juli", theme: "Übers Wasser nach Marken",
+    items: [
+      { type:"activity", time:"Vormittag", title:"Fähre Marken Express", desc:"Ab östlichem Ende des Dijk (beim Musikpavillon) — 30 Minuten Überfahrt nach Marken, 16 € hin und zurück. In der Hochsaison stündlich ab 11:00 Uhr, 10 Minuten vorher da sein.",
+      place:{addr:"Haven 39, 1131 EP Volendam", phone:"+31 299 363 331", hours:"So Fährbetrieb 09:45–19:15"} },
+      { type:"activity", time:"Mittag", title:"Marken erkunden", desc:"Halbinsel mit grünen Holzhäusern, aufgestellten Häusern und dem Leuchtturm (Paard van Marken). Kleine Gassen, ruhiger als Volendam." },
+      { type:"dining", time:"Mittagessen", title:"Café-Restaurant op Marken", desc:"Einheimische Fischgerichte und Snacks direkt im Ort, bevor es zurückgeht." },
+      { type:"activity", time:"Nachmittag", title:"Rückfahrt & Hafen-Abend", desc:"Mit der Fähre zurück nach Volendam, den Sonnenuntergang vom Dijk aus genießen." },
+      { type:"dining", time:"Abendessen", title:"Lotje Wine & Dine", desc:"Warme Atmosphäre mit schönem Blick aufs Wasser (Haven 148) — Wein und gehobene Küche zum Ausklang.",
+      place:{addr:"Haven 148, 1131 EW Volendam", phone:"+31 299 320 702", hours:"So 10:00–22:00"} },
+    ],
+    note: "Fahrplan der Fähre tagesaktuell auf markenexpress.nl prüfen — bei Hochsaison zusätzliche Fahrten am Nachmittag."
+  },
+  {
+    n: 4, date: "Mo, 27. Juli", theme: "Edam, die Käsestadt",
+    items: [
+      { type:"activity", time:"Vormittag", title:"Fahrradtour Volendam → Edam", desc:"Nur ca. 3 km zwischen den Orten — ideal für eine Radtour durchs Waterland. Leihfahrräder z. B. am Hafen von Edam oder in Volendam.",
+      place:{addr:"Haven 45, 1131 EP Volendam (Rent & Event)", phone:"+31 299 396 980", hours:"Mo 09:00–18:00 (täglich)"} },
+      { type:"activity", time:"Vormittag", title:"Edamer Altstadt & Kaaswaag", desc:"Historische Gassen, Kanäle und die alte Käsewaage (Kaaswaag) besichtigen. Edam ist ruhiger und weniger touristisch als Volendam." },
+      { type:"dining", time:"Mittag", title:"Lunch in Edam", desc:"Ein Café am Markt oder am Haven von Edam — Käse nicht vergessen zu probieren." },
+      { type:"activity", time:"Nachmittag", title:"Fort (Eiland) & Grote Kerk", desc:"Spaziergang zum Fortgebiet und zur großen Kirche St. Nicolaaskerk mit einer der größten Holzkassettendecken Europas." },
+      { type:"dining", time:"Abendessen", title:"Grand Café de Botterwerf", desc:"Zurück in Volendam: geräumiges Lokal (Slobbeland 13–15) mit Fisch- und Fleischgerichten, großzügige Portionen.",
+      place:{addr:"Slobbeland 13, 1131 AA Volendam", phone:"+31 299 225 008", hours:"Mo 10:00–22:00"} },
+    ],
+    note: "Der Käsemarkt findet mittwochs statt — heute ist Edam entspannt und leer, ideal zum Erkunden."
+  },
+  {
+    n: 5, date: "Di, 28. Juli", theme: "Tagesausflug Amsterdam",
+    items: [
+      { type:"activity", time:"Vormittag", title:"Bus 316 nach Amsterdam", desc:"Direktverbindung Volendam Centrum → Amsterdam Centraal, ca. 35 Min. Mit Kontaktlos-Karte oder Waterland-Tagesticket ein- und auschecken." },
+      { type:"activity", time:"Vormittag", title:"Grachtenrundfahrt", desc:"Klassische Bootstour durch die Grachten — ein guter Überblick über die Stadt vom Wasser aus.",
+      place:{addr:"Stadhouderskade 520, 1073 AX Amsterdam (Stromma, Abfahrt Rijksmuseum)", phone:"+31 20 217 0501", hours:"Di 10:30–18:00 (täglich)"} },
+      { type:"dining", time:"Mittag", title:"Snack am Museumplein", desc:"Mittagssnack in der Nähe des Rijksmuseums oder Vondelpark." },
+      { type:"activity", time:"Nachmittag", title:"Rijks- oder Van-Gogh-Museum", desc:"Tickets vorab online buchen (oft ausverkauft). Alternativ: Anne-Frank-Haus — zwingend vorab reservieren.",
+      place:[{addr:"Museumstraat 1, 1071 XX Amsterdam (Rijksmuseum)", phone:"+31 20 6747 000", hours:"Di 09:00–17:00 (täglich)"},{addr:"Museumplein 6, 1071 DJ Amsterdam (Van-Gogh-Museum)", phone:"+31 20 570 5200", hours:"Di 09:00–18:00"}] },
+      { type:"dining", time:"Abendessen", title:"Abendessen in Amsterdam", desc:"Vor der Rückfahrt noch in der Stadt essen, dann Bus 316 zurück nach Volendam (letzte Verbindungen bis kurz nach Mitternacht)." },
+    ],
+    note: "Museumstickets unbedingt vorab online kaufen — spontane Karten sind selten. Letzten Bus 316 zurück rechtzeitig einplanen."
+  },
+  {
+    n: 6, date: "Mi, 29. Juli", theme: "Käsemarkt & Mühlen",
+    items: [
+      { type:"activity", time:"Vormittag", title:"Edamer Käsemarkt", desc:"Mittwochs 10:30–12:30 Uhr auf dem Jan van Nieuwenhuizenplein — traditioneller Handel mit Käseträgern, Marktwaage und Kostproben. Früh da sein für die beste Stimmung.",
+      place:{addr:"Jan van Nieuwenhuizenplein, Edam", hours:"Mi 10:30–12:30 (bis 19. Aug 2026)"} },
+      { type:"dining", time:"Mittag", title:"Käse & Markt-Snacks", desc:"Direkt auf dem Markt probieren — Edamer Kugeln und frische Käseproben." },
+      { type:"activity", time:"Nachmittag", title:"Zaanse Schans — historische Mühlen", desc:"Freilichtmuseum mit funktionierenden Windmühlen, Holzschuh-Macher und Käserei. Im Sommerhalbjahr samstags zusätzlich Mühle De Zoeker in Betrieb; die Anlage ist täglich geöffnet.",
+      place:{addr:"Schansend 1, 1509 AW Zaandam", phone:"+31 75 681 0000", hours:"Mi 09:00–17:00 (Gelände frei zugänglich)"} },
+      { type:"dining", time:"Abendessen", title:"Pieterman", desc:"Zurück in Volendam: lebhaftes Restaurant (Pieterman 8) mit à-la-carte und All-you-can-eat-Angebot, kleine Fisch-, Fleisch- und warme Gerichte.",
+      place:{addr:"Pieterman 8, 1131 PW Volendam", phone:"+31 299 323 392", hours:"Mi 12:00–23:00"} },
+    ],
+    note: "Der Käsemarkt läuft nur mittwochs im Sommer — das ist das Highlight der Woche. Für Zaanse Schans Anreise per Bus/Mietwagen einplanen, keine direkte Bahnverbindung nach Volendam."
+  },
+  {
+    n: 7, date: "Do, 30. Juli", theme: "Waterland per Rad",
+    items: [
+      { type:"activity", time:"Vormittag", title:"Radtour Broek in Waterland", desc:"Flache, entspannte Strecke durch Wiesen und kleine Dörfer Richtung Broek in Waterland — typisch niederländisches Polderland, ideal mit dem Fahrrad." },
+      { type:"activity", time:"Mittag", title:"Monnickendam", desc:"Kleines Hafenstädtchen an der Gouwzee — alte Häuser, eine schöne Schleuse und ruhige Atmosphäre abseits der Touristenströme." },
+      { type:"dining", time:"Mittag", title:"Hafensnack in Monnickendam", desc:"Fischbrötchen oder Suppe am Hafen, dann gemütlich zurückradeln." },
+      { type:"activity", time:"Nachmittag", title:"Entspannen am Dijk", desc:"Letzter ruhiger Nachmittag in Volendam — Souvenirs besorgen, am Wasser sitzen, den Urlaub ausklingen lassen." },
+      { type:"dining", time:"Abendessen", title:"A-fusion", desc:"High-End asiatisch (Pieterman 7A) — Sushi, Dim Sum, Currys und Cocktails als schöner Abschlussabend.",
+      place:{addr:"Pieterman 7A, 1131 PW Volendam", phone:"+31 299 406 766", hours:"Do 17:00–22:30"} },
+    ],
+    note: "Letzter voller Urlaubstag — bewusst langsamer halten und Lieblingsplätze nochmal besuchen."
+  },
+  {
+    n: 8, date: "Fr, 31. Juli", theme: "Abschied & Abreise",
+    badge: "Abreisetag",
+    items: [
+      { type:"activity", time:"Vormittag", title:"Letzter Hafen-Spaziergang", desc:"Frühstück mit Blick aufs Wasser, ein letzter Gang über den Dijk und zum Fischerei-Hafen. Souvenirs einpacken, falls noch offen." },
+      { type:"dining", time:"Vormittag", title:"Kaffee & Poffertjes", desc:"Noch einmal die kleinen holländischen Pfannkuchen am Dijk genießen." },
+      { type:"activity", time:"Mittag", title:"Check-out & Abreise", desc:"Bus 316 zurück nach Amsterdam Centraal, von dort Weiterreise Richtung Deutschland. Fahrten tagsüber alle 15–30 Minuten." },
+    ],
+    note: "Bei der Abreise am Freitag Mittag reicht der Bus 316 tagsüber gut. Gepäck am besten schon morgens packen."
+  }
+];
+
+/* ============ RENDER DAILY PLAN ============ */
+function renderPlace(p){
+  const list = Array.isArray(p) ? p : [p];
+  return list.map(place => {
+    const q = encodeURIComponent(place.addr);
+    const maps = `https://www.google.com/maps/search/?api=1&query=${q}`;
+    const phone = place.phone ? `<a href="tel:${place.phone.replace(/[^+0-9]/g,'')}">${place.phone}</a>` : '';
+    return `<div class="timeline-place">
+      <a class="place-addr" href="${maps}" target="_blank" rel="noopener"><span class="place-icon">📍</span>${place.addr}</a>
+      ${place.phone ? `<span><span class="place-icon">☎</span>${phone}</span>` : ''}
+      ${place.hours ? `<span><span class="place-icon">🕒</span>${place.hours}</span>` : ''}
+    </div>`;
+  }).join('');
+}
+
+const tabList = document.querySelector('.day-tabs');
+const panelsWrap = document.getElementById('day-panels');
+
+days.forEach((day, i) => {
+  const tab = document.createElement('button');
+  tab.className = 'day-tab';
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+  tab.setAttribute('aria-controls', 'panel-' + day.n);
+  tab.id = 'tab-' + day.n;
+  tab.innerHTML = `<span class="tab-num">Tag ${day.n}</span><span class="tab-day">${day.date}</span>`;
+  tabList.appendChild(tab);
+
+  const panel = document.createElement('div');
+  panel.className = 'day-panel';
+  panel.id = 'panel-' + day.n;
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', 'tab-' + day.n);
+  panel.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+
+  const tl = day.items.map(it => `
+    <div class="timeline-item ${it.type==='dining'?'dining':''}">
+      <span class="timeline-dot"></span>
+      <div class="timeline-time">${it.time}${it.type==='dining'?' · Essen':''}</div>
+      <div class="timeline-title">${it.title}</div>
+      <div class="timeline-desc">${it.desc}</div>
+      ${it.place ? renderPlace(it.place) : ''}
+    </div>`).join('');
+
+  panel.innerHTML = `
+    <div class="day-header">
+      <span class="day-date">${day.date}</span>
+      <span class="day-theme">${day.theme}</span>
+      ${day.badge ? `<span class="day-badge">${day.badge}</span>` : ''}
+    </div>
+    <div class="timeline">${tl}</div>
+    <div class="day-note"><strong>Hinweis:</strong> ${day.note}</div>`;
+  panelsWrap.appendChild(panel);
+
+  tab.addEventListener('click', () => selectDay(i));
+});
+
+function selectDay(idx){
+  document.querySelectorAll('.day-tab').forEach((t,i)=>{ t.setAttribute('aria-selected', i===idx?'true':'false'); });
+  document.querySelectorAll('.day-panel').forEach((p,i)=>{ p.setAttribute('aria-hidden', i===idx?'false':'true'); });
+}
+
+/* ============ PACKLIST ============ */
+const packlist = {
+  "Dokumente & Geld": ["Reisepass / Personalausweis","Krankenversichertenkarte","Kreditkarte + PIN","Bargeld (Euro, klein)","Buchungsbestätigungen (ausgedruckt)","Waterland-Tagesticket (optional)"],
+  "Kleidung": ["Leichte Sommerkleidung","Regenjacke / Windbreaker","Bequeme Schuhe zum Laufen","Fahrradhelm (falls gemietet)","Warme Schicht für den Abend","Badeschlappen"],
+  "Technik": ["Ladekabel & Netzstecker","Powerbank","Kopfhörer","Adapter (Typ C/F — passt)"],
+  "Sommer & Wasser": ["Sonnenbrille","Sonnencreme","Kopfbedeckung","Wasserflasche","kleiner Rucksack für Tagesausflüge"]
+};
+const packGrid = document.getElementById('packlist-grid');
+Object.entries(packlist).forEach(([title, items]) => {
+  const card = document.createElement('div');
+  card.className = 'pack-card';
+  card.innerHTML = `<h3>${title}</h3><ul>${items.map((it,i)=>{
+    const id = 'pk-'+title.replace(/\W/g,'')+'-'+i;
+    return `<li class="pack-item"><input type="checkbox" id="${id}" data-pack="${id}"><label for="${id}">${it}</label></li>`;
+  }).join('')}</ul>`;
+  packGrid.appendChild(card);
+});
+
+/* ============ BOOKING TRACKER ============ */
+const CATEGORIES = ["Unterkunft","Transport","Flug/Zug","Aktivität","Restaurant","Mietwagen","Sonstiges"];
+const STATUSES = [
+  {v:"geplant", label:"Geplant", cls:"s-geplant"},
+  {v:"gebucht", label:"Gebucht", cls:"s-gebucht"},
+  {v:"bestaetigt", label:"Bestätigt", cls:"s-bestaetigt"},
+  {v:"storniert", label:"Storniert", cls:"s-storniert"}
+];
+
+const DEFAULT_BOOKINGS = [
+  {cat:"Unterkunft", name:"Unterkunft in Volendam", date:"24.07.–31.07.", status:"bestaetigt", price:"", conf:"", link:""},
+  {cat:"Transport", name:"Bus 316 Amsterdam ↔ Volendam", date:"24.07. & 31.07.", status:"geplant", price:"5,80", conf:"", link:"https://holland-explorer.com/bus-316-tickets-prices/"},
+  {cat:"Aktivität", name:"Marken Express Fähre (hin & zurück)", date:"26.07.", status:"geplant", price:"16,00", conf:"", link:"https://www.markenexpress.nl/en/tickets/"},
+  {cat:"Aktivität", name:"Rijksmuseum Amsterdam (Tickets)", date:"28.07.", status:"geplant", price:"", conf:"", link:""},
+  {cat:"Restaurant", name:"Smit-Bokkum (Aalräucherei)", date:"25.07.", status:"geplant", price:"", conf:"", link:""},
+];
+
+let bookings = [];
+let packState = {};
+
+function loadState(){
+  bookings = JSON.parse(JSON.stringify(DEFAULT_BOOKINGS));
+  Object.keys(packState).forEach(id=>{ const el = document.getElementById(id); if(el) el.checked = packState[id]; });
+}
+
+function saveBookings(){ flashSaved(); }
+function flashSaved(){
+  const el = document.getElementById('save-indicator');
+  el.textContent = '✓ gespeichert';
+  setTimeout(()=> el.textContent='', 1500);
+}
+
+function formatPrice(v){
+  if(v===''||v==null) return '—';
+  return Number(String(v).replace(',', '.')).toLocaleString('de-DE',{minimumFractionDigits:0, maximumFractionDigits:2}) + ' €';
+}
+
+function renderBookings(){
+  const body = document.getElementById('bookings-body');
+  body.innerHTML = '';
+  if(bookings.length === 0){
+    body.innerHTML = `<tr><td colspan="8"><div class="empty-state">Noch keine Buchungen. Klicke auf „Buchung hinzufügen“, um loszulegen.</div></td></tr>`;
+  }
+  bookings.forEach((b, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><button class="row-delete" data-del="${i}" aria-label="Eintrag löschen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button></td>
+      <td><select class="cell-select" data-f="cat" data-i="${i}">
+        ${CATEGORIES.map(c=>`<option ${c===b.cat?'selected':''}>${c}</option>`).join('')}
+      </select></td>
+      <td><input class="cell-input" data-f="name" data-i="${i}" value="${escapeHtml(b.name)}" placeholder="z. B. Hotel am Hafen"/></td>
+      <td><input class="cell-input" data-f="date" data-i="${i}" value="${escapeHtml(b.date)}" placeholder="24.07."></td>
+      <td>
+        <select class="cell-select" data-f="status" data-i="${i}">
+          ${STATUSES.map(s=>`<option value="${s.v}" ${s.v===b.status?'selected':''}>${s.label}</option>`).join('')}
+        </select>
+      </td>
+      <td style="text-align:right"><input class="cell-input price" data-f="price" data-i="${i}" value="${escapeHtml(b.price)}" inputmode="decimal" placeholder="0,00"></td>
+      <td><input class="cell-input" data-f="conf" data-i="${i}" value="${escapeHtml(b.conf)}" placeholder="ABC123"></td>
+      <td><input class="cell-input" data-f="link" data-i="${i}" value="${escapeHtml(b.link)}" placeholder="https://…"></td>`;
+    body.appendChild(tr);
+  });
+  // re-render status pills styling via select is fine; update summary
+  renderSummary();
+  bindRowEvents();
+}
+
+function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function renderSummary(){
+  const confirmed = bookings.filter(b=>b.status==='bestaetigt').length;
+  const booked = bookings.filter(b=>b.status==='gebucht').length;
+  const planned = bookings.filter(b=>b.status==='geplant').length;
+  const total = bookings.reduce((sum,b)=>{
+    const n = parseFloat(String(b.price).replace(',', '.').replace(/[^\d.]/g,''));
+    return sum + (isNaN(n)?0:n);
+  },0);
+  const wrap = document.getElementById('tracker-summary');
+  wrap.innerHTML = `
+    <div class="summary-card"><div class="label">Bestätigt</div><div class="value" style="color:var(--status-confirmed)">${confirmed}</div></div>
+    <div class="summary-card"><div class="label">Gebucht</div><div class="value" style="color:var(--status-booked)">${booked}</div></div>
+    <div class="summary-card"><div class="label">Geplant</div><div class="value" style="color:var(--status-planned)">${planned}</div></div>
+    <div class="summary-card"><div class="label">Geschätzte Kosten</div><div class="value">${formatPrice(total)}</div></div>`;
+}
+
+function bindRowEvents(){
+  document.querySelectorAll('[data-i]').forEach(el => {
+    el.addEventListener('input', () => {
+      const i = +el.dataset.i, f = el.dataset.f;
+      bookings[i][f] = el.value;
+      saveBookings();
+      renderSummary();
+    });
+    el.addEventListener('change', () => {
+      const i = +el.dataset.i, f = el.dataset.f;
+      bookings[i][f] = el.value;
+      saveBookings();
+      renderSummary();
+    });
+  });
+  document.querySelectorAll('[data-del]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = +btn.dataset.del;
+      bookings.splice(i,1);
+      saveBookings();
+      renderBookings();
+    });
+  });
+}
+
+document.getElementById('add-booking').addEventListener('click', () => {
+  bookings.push({cat:"Sonstiges", name:"", date:"", status:"geplant", price:"", conf:"", link:""});
+  saveBookings();
+  renderBookings();
+  // focus the new name field
+  const inputs = document.querySelectorAll('[data-f="name"]');
+  if(inputs.length) inputs[inputs.length-1].focus();
+});
+
+document.getElementById('reset-bookings').addEventListener('click', () => {
+  if(confirm('Alle Buchungen zurücksetzen und die Beispieleinträge wiederherstellen?')){
+    bookings = JSON.parse(JSON.stringify(DEFAULT_BOOKINGS));
+    saveBookings();
+    renderBookings();
+  }
+});
+
+// packlist persistence (in-session)
+document.querySelectorAll('[data-pack]').forEach(el => {
+  el.addEventListener('change', () => {
+    document.querySelectorAll('[data-pack]').forEach(c => packState[c.id] = c.checked);
+    flashSaved();
+  });
+});
+
+// export bookings as a CSV file (Excel-friendly, German separators)
+document.getElementById('export-bookings').addEventListener('click', () => {
+  const sep = ';';
+  const head = ['Kategorie','Bezeichnung','Datum','Status','Preis (EUR)','Best.-Nr.','Link/Notiz'];
+  const esc = v => '"' + String(v==null?'':v).replace(/"/g,'""') + '"';
+  const lines = [head.map(esc).join(sep)];
+  bookings.forEach(b => lines.push([b.cat,b.name,b.date,b.status,b.price,b.conf,b.link].map(esc).join(sep)));
+  const csv = lines.join('\r\n');
+  const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'volendam-buchungen.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+loadState();
+renderBookings();
+</script>
+</body>
+</html>
